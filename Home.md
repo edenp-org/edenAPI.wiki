@@ -1,1 +1,1 @@
-Welcome to the edenAPI wiki!
+[API文档](https://github.com/edenp-org/edenAPI.wiki.git)
