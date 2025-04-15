@@ -78,7 +78,33 @@
 | message|string||true|错误信息|
 
 
-## 1.5	添加用户讨厌的标签
+## 1.5	删除用户喜欢的标签 
+
+> POST  /User/DeleteUsersLikeTag
+### 响应体
+● 200: OK 响应数据格式：JSON
+
+
+## 1.6	获取用户喜欢的标签
+
+> GET  /User/GetUserUsersLikeTag
+### 请求头
+| 参数名称 | 默认值 | 描述 |
+| ------ | ------ | ------ |
+|Authorization||Token|
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| status|string||true|状态码|
+| message|string||true|消息|
+| data|array[object]||true|返回内容|
+|⇥ userCode|number||true|用户Code|
+|⇥ tagCode|number||true|TagCode|
+|⇥ tagName|string||true|Tag名称|
+
+
+## 1.7	添加用户不喜欢的标签
 
 > POST  /User/AddUserDislikedTag
 ### 请求体(Request Body)
@@ -92,6 +118,32 @@
 | ------ | ------ | ------ | ------ | ------ |
 | status|number||true|200成功400失败|
 | message|string||true|错误信息|
+
+
+## 1.8	删除用户不喜欢的Tag
+
+> POST  /User/DeleteUserDislikedTag
+### 响应体
+● 200: OK 响应数据格式：JSON
+
+
+## 1.9	获取用户不喜欢的标签
+
+> GET  /User/GetUserDislikedTag
+### 请求头
+| 参数名称 | 默认值 | 描述 |
+| ------ | ------ | ------ |
+|Authorization||Token|
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| status|string||true|状态码|
+| message|string||true|消息|
+| data|array[object]||true|返回内容|
+|⇥ userCode|number||true|用户Code|
+|⇥ tagCode|number||true|TagCode|
+|⇥ tagName|string||true|Tag名称|
 
 
 ## 2	验证码相关
@@ -148,4 +200,53 @@
 |⇥ name|string||true|名称|
 |⇥ createdAt|string||true|保存时间|
 |⇥ code|string||true|Tag的code|
+
+
+## 4	作品相关
+
+## 4.1	通过用户喜欢的标签，获取文章（首页的）
+
+> GET  /Work/GetArticlesByUserFavoriteTags
+### 请求头
+| 参数名称 | 默认值 | 描述 |
+| ------ | ------ | ------ |
+|Authorization||Token|
+### 请求体(Request Body)
+| 参数名称 | 数据类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| page|string||true||
+| pageSize|string||true||
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| status|number||true|200|
+| message|string||true|消息|
+| data|array[object]||true|返回内容|
+|⇥ code|number||true|文章Code|
+|⇥ tags|string||true|TaG列表（名字）|
+|⇥ description|string||true|文章介绍|
+
+
+## 4.2	发布文章
+
+> POST  /Work/ReleaseWork
+### 请求头
+| 参数名称 | 默认值 | 描述 |
+| ------ | ------ | ------ |
+|Authorization||Token|
+### 请求体(Request Body)
+| 参数名称 | 数据类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| data|object||true|返回内容|
+|⇥ title|string||true|标题|
+|⇥ description|string||true|介绍|
+|⇥ content|string||true|内容|
+|⇥ Tags|array[string]||true|Tag列表（名字）|
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| status|number||true|200|
+| message|string||true|消息|
 
