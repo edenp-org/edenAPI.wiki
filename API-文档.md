@@ -1,5 +1,4 @@
 # EDENAPI
-[toc]
 
 ## 1	用户相关
 
@@ -146,6 +145,22 @@
 |⇥ tagName|string||true|Tag名称|
 
 
+## 1.10	添加用户喜欢的文章
+
+> POST  /User/AddUserLikeWork
+### 请求体(Request Body)
+| 参数名称 | 数据类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| data|object||true||
+|⇥ WorkCode|number||true|文章code|
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| status|number||true|状态值|
+| message|string||true|返回内容|
+
+
 ## 2	验证码相关
 
 ## 2.1	获取验证码
@@ -202,6 +217,48 @@
 |⇥ code|string||true|Tag的code|
 
 
+## 3.3	获取所有标签
+
+> GET  /Tag/GetALLTags
+### 请求体(Request Body)
+| 参数名称 | 数据类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| page|string||true|第几页|
+| pageSize|string||true|每页多少|
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| data|object||true|数据内容|
+|⇥ Name|string||true|Tag名称|
+|⇥ Code|string||true|Code编号|
+|⇥ CreatedAt|string||true|创建时间|
+| message|string||true|返回消息|
+| status|string||true|状态码|
+
+
+## 3.4	根据TagCode获取作品
+
+> GET  /Work/GetWorksByTagCode
+### 请求体(Request Body)
+| 参数名称 | 数据类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| tagCode|string||true|tag的code|
+| page|string||true|第几页|
+| pageSize|string||true|每页多少|
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| data|object||true|返回内容|
+|⇥ Code|string||true|文章code|
+|⇥ Tags|string||true|文章拥有的Tag|
+|⇥ Description|string||true|文章简介|
+|⇥ Title|string||true|文章标题|
+| status|string||true|状态码|
+| message|string||true|消息|
+
+
 ## 4	作品相关
 
 ## 4.1	通过用户喜欢的标签，获取文章（首页的）
@@ -249,4 +306,22 @@
 | ------ | ------ | ------ | ------ | ------ |
 | status|number||true|200|
 | message|string||true|消息|
+
+
+## 4.3	获取文章内容
+
+> GET  /Work/GetWork
+### 请求体(Request Body)
+| 参数名称 | 数据类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| workCode|string|0|true|文章code|
+### 响应体
+● 200: OK 响应数据格式：JSON
+| 参数名称 | 类型 | 默认值 | 不为空 | 描述 |
+| ------ | ------ | ------ | ------ | ------ |
+| status|string||true|状态码|
+| message|string||true|返回消息|
+| data|object||true|返回内容|
+|⇥ work|string||true|文章内容|
+|⇥ url|string||true|文章存储URL|
 
