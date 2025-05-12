@@ -1,3 +1,6 @@
+> api文档由AI生成
+
+
 [Tag API文档](https://github.com/edenp-org/edenAPI/wiki/Tag-API%E6%96%87%E6%A1%A3)  
 
 [审核功能 API文档](https://github.com/edenp-org/edenAPI/wiki/审核功能-API文档)  
