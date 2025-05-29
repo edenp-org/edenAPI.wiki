@@ -9,7 +9,7 @@ public Dictionary<string, object> SaveWork([FromBody] SaveWorkRequest pairs)
 
 ### 请求格式
 ```http
-POST /Work/ReleaseWork
+POST /Work/SaveWork
 Content-Type: application/json
 Authorization: Bearer {token}
 
@@ -40,8 +40,45 @@ Authorization: Bearer {token}
 - 标签列表中存在未预定义的标签时
 
 ---
+## 2. PublishWork - 发布文章
+### 方法签名
+```csharp
+[Authorize(false), HttpPost("PublishWork")]
+public Dictionary<string, object> SaveWork([FromBody] PublisWorkRequest pairs)
+```
 
-## 2. GetWork - 获取单个作品
+### 请求格式
+```http
+POST /Work/SaveWork
+Content-Type: application/json
+Authorization: Bearer {token}
+
+{
+"data": {
+"Code": "作品Code",
+"isScheduledRelease": true,
+"ScheduledReleaseTime": "发布时间（UTC）"
+}
+}
+```
+
+### 入参结构
+| 层级 | 参数名 | 类型 | 必填 | 描述 | 约束条件 |
+|------|------------|--------------------|------|--------------------------|------------------------------|
+| 根 | data | object | 是 | 作品数据容器 | 必须包含完整数据结构 |
+| data | title | string | 是 | 作品标题 | 长度>0 |
+| data | Code | long | 是 | 作品code| 长度>0 |
+| data | isScheduledRelease | bool | 是 | 是否定时发布 | 非空 |
+| data | ScheduledReleaseTime | string | 是 | 保存时间 | 非空  |
+
+### 错误场景
+- 400 Bad Request:
+- 当`data`字段缺失或结构不完整时
+- 标签列表中存在未预定义的标签时
+
+---
+
+## 3. GetWork - 获取单个作品
 ### 方法签名
 ```csharp
 [HttpGet("GetWork")]
@@ -63,7 +100,7 @@ GET /Work/GetWork?workCode=123456
 
 ---
 
-## 3. GetArticlesByUserFavoriteTags - 获取用户收藏标签的作品
+## 4. GetArticlesByUserFavoriteTags - 获取用户收藏标签的作品
 ### 方法签名
 ```csharp
 [Authorize(false), HttpGet("GetArticlesByUserFavoriteTags")]
@@ -87,7 +124,7 @@ GET /Work/GetArticlesByUserFavoriteTags?page=1&pageSize=10
 
 ---
 
-## 4. GetWorksByTagCode - 按标签获取作品
+## 5. GetWorksByTagCode - 按标签获取作品
 ### 方法签名
 ```csharp
 [HttpGet("GetWorksByTagCode")]
