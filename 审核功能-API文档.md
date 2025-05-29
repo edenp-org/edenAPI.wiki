@@ -1,6 +1,27 @@
 # 审核功能 API文档
 
-## GetExamineResult - 审核结果响应结构
+## 2. CheckReviewQuota - 进行审核
+### 方法签名
+```csharp
+[Authorize(false), HttpPost("GetExamineResult")]
+public Dictionary<string, object> GetExamineResult(Dictionary<string, object> pairs)
+```
+
+### 请求示例
+```http
+POST /Examine/GetExamineResult
+Authorization: Bearer {token}
+{
+"data"{
+"workcode"：
+}
+}
+```
+### 字段说明
+| 字段 | 类型 | 说明 |
+|--------|------|----------------------|
+| workcode | long | 文章编号 |
+
 ```json
 {
 "status": 200,
