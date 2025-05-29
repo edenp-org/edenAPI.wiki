@@ -1,6 +1,6 @@
 # 文章 API文档
 
-## 1. ReleaseWork - 发布作品
+## 1. SaveWork - 保存文章
 ### 方法签名
 ```csharp
 [Authorize(false), HttpPost("SaveWork")]
@@ -18,7 +18,8 @@ Authorization: Bearer {token}
 "title": "作品标题",
 "description": "作品描述",
 "content": "作品内容",
-"Tags": ["标签1", "标签2"]
+"Tags": ["标签1", "标签2"],
+"Code": 0
 }
 }
 ```
