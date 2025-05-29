@@ -13,7 +13,7 @@ POST /Examine/GetExamineResult
 Authorization: Bearer {token}
 {
 "data"{
-"workcode"：
+"workcode":0
 }
 }
 ```
