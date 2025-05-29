@@ -3,8 +3,8 @@
 ## 1. ReleaseWork - 发布作品
 ### 方法签名
 ```csharp
-[Authorize(false), HttpPost("ReleaseWork")]
-public Dictionary<string, object> ReleaseWork([FromBody] Dictionary<string, object> pairs)
+[Authorize(false), HttpPost("SaveWork")]
+public Dictionary<string, object> SaveWork([FromBody] SaveWorkRequest pairs)
 ```
 
 ### 请求格式
@@ -31,6 +31,7 @@ Authorization: Bearer {token}
 | data | description| string | 是 | 作品描述 | 长度>0 |
 | data | content | string | 是 | 作品正文内容 | 长度>0 |
 | data | Tags | List\<string> | 是 | 关联标签列表 | 至少包含1个非空标签 |
+| data | Code | long | 是 | 文章code | 0表示新建，非0表示修改  |
 
 ### 错误场景
 - 400 Bad Request:
